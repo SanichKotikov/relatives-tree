@@ -9,6 +9,10 @@ const arrangeNextFamily = (family: Family, nextFamily: Family, right: number): v
   const unit = family.parents[0]!;
   const index = nextFamily.children.findIndex(sameAs(unit));
 
+  if (index === -1) {
+    return;
+  }
+
   index === 0
     ? (nextFamily.X = getUnitX(family, unit) - nextFamily.children[index]!.pos)
     : (nextFamily.children[index]!.pos = getUnitX(family, unit) - nextFamily.X);
